@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>English Every Day</title>
-  <meta name="description" content="Business English cho người Việt bận rộn — 15 phút mỗi ngày">
+  <meta name="description" content="Lộ trình tiếng Anh 12 tuần — từ lớp 6 đến nâng cao">
   <meta name="theme-color" content="#6366f1">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -15,10 +15,21 @@
 </head>
 <body>
 
+<!-- ============ XP BAR (global, top of screen) ============ -->
+<div class="xp-topbar" id="xpTopbar">
+  <div class="xp-topbar-info">
+    <span class="xp-level-badge" id="xpLevelBadge">Lv.1</span>
+    <span class="xp-label" id="xpLabel">0 / 100 XP</span>
+  </div>
+  <div class="xp-topbar-track">
+    <div class="xp-topbar-fill" id="xpTopbarFill" style="width:0%"></div>
+  </div>
+</div>
+
 <!-- =================== HOME PAGE =================== -->
 <div class="page active" id="page-home">
 
-  <!-- Install banner (shows when PWA installable) -->
+  <!-- Install banner -->
   <div class="install-banner" id="installBanner">
     <div class="install-text">
       <strong>Add to Home Screen</strong>
@@ -61,9 +72,20 @@
       </div>
       <div class="stat-card">
         <div class="stat-val" id="homeQuizScore">0%</div>
-        <div class="stat-lbl">quiz score</div>
+        <div class="stat-lbl">quiz best</div>
       </div>
     </div>
+  </div>
+
+  <!-- Roadmap preview -->
+  <div class="section-title">🗺️ Lộ trình 12 tuần</div>
+  <div class="roadmap-preview" onclick="navigate('roadmap')">
+    <div class="rp-week" id="rpWeek">Tuần 1</div>
+    <div class="rp-title" id="rpTitle">Loading...</div>
+    <div class="rp-progress-track">
+      <div class="rp-progress-fill" id="rpFill" style="width:8%"></div>
+    </div>
+    <div class="rp-cta">Xem lộ trình →</div>
   </div>
 
   <!-- Skill cards -->
@@ -152,7 +174,7 @@
 <div class="page" id="page-vocab">
   <div class="page-header">
     <h1>📚 Từ vựng</h1>
-    <div class="subtitle">Business English — Spaced repetition</div>
+    <div class="subtitle">120 từ cốt lõi — Flip card</div>
   </div>
 
   <div class="vocab-tabs" id="vocabTabs"></div>
@@ -188,7 +210,6 @@
     </button>
   </div>
 
-  <!-- Saved words -->
   <div class="saved-section" id="savedSection" style="display:none">
     <div class="saved-title">❤️ Từ đã lưu (<span id="savedCount">0</span>)</div>
     <div id="savedWordsPills"></div>
@@ -199,7 +220,7 @@
 <div class="page" id="page-quiz">
   <div class="page-header">
     <h1>🎯 Quiz</h1>
-    <div class="subtitle">Scenario-based business English</div>
+    <div class="subtitle">Scenario-based English</div>
   </div>
 
   <div class="quiz-progress-row">
@@ -216,11 +237,87 @@
   <div class="quiz-wrap" id="quizBody"></div>
 </div>
 
+<!-- =================== GRAMMAR PAGE =================== -->
+<div class="page" id="page-grammar">
+  <div class="page-header">
+    <h1>📖 Ngữ pháp</h1>
+    <div class="subtitle">Từ cơ bản đến nâng cao</div>
+  </div>
+
+  <div class="grammar-filter" id="grammarFilter">
+    <button class="gf-btn active" data-level="all" onclick="filterGrammar('all')">Tất cả</button>
+    <button class="gf-btn" data-level="A1" onclick="filterGrammar('A1')">A1</button>
+    <button class="gf-btn" data-level="A2" onclick="filterGrammar('A2')">A2</button>
+    <button class="gf-btn" data-level="B1" onclick="filterGrammar('B1')">B1</button>
+    <button class="gf-btn" data-level="B2" onclick="filterGrammar('B2')">B2</button>
+  </div>
+
+  <div class="grammar-list" id="grammarList"></div>
+</div>
+
+<!-- =================== GRAMMAR DETAIL PAGE ============= -->
+<div class="page" id="page-grammar-detail">
+  <div class="lesson-nav">
+    <button class="back-btn" onclick="navigate('grammar')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+    <div class="lesson-meta">
+      <div class="skill-name-sm" id="gdTitle">Grammar</div>
+      <div class="step-title" id="gdLevel">A1</div>
+    </div>
+    <button class="btn-done-grammar" id="gdDoneBtn" onclick="markGrammarComplete()">✓ Đã học</button>
+  </div>
+
+  <div class="grammar-detail-body" id="grammarDetailBody"></div>
+</div>
+
+<!-- =================== ROADMAP PAGE =================== -->
+<div class="page" id="page-roadmap">
+  <div class="page-header">
+    <h1>🗺️ Lộ trình 12 tuần</h1>
+    <div class="subtitle">Từ cơ bản (lớp 6) → Nâng cao (B2+)</div>
+  </div>
+
+  <div class="roadmap-timeline" id="roadmapTimeline"></div>
+</div>
+
+<!-- =================== REWARDS PAGE =================== -->
+<div class="page" id="page-rewards">
+  <div class="page-header">
+    <h1>🏆 Thành tích</h1>
+    <div class="subtitle" id="rewardsSubtitle">0 / 20 đã mở khóa</div>
+  </div>
+
+  <div class="level-card" id="levelCard">
+    <div class="lc-icon">⭐</div>
+    <div class="lc-info">
+      <div class="lc-title" id="lcTitle">Beginner</div>
+      <div class="lc-xp" id="lcXP">0 XP</div>
+    </div>
+    <div class="lc-level" id="lcLevel">Lv.1</div>
+  </div>
+
+  <div class="xp-progress-big">
+    <div class="xp-track-big">
+      <div class="xp-fill-big" id="xpFillBig" style="width:0%"></div>
+    </div>
+    <div class="xp-labels">
+      <span id="xpCurrent">0</span>
+      <span id="xpNext">100 XP</span>
+    </div>
+  </div>
+
+  <div class="section-title" style="padding-top:4px">Danh hiệu</div>
+  <div class="achievements-grid" id="achievementsGrid"></div>
+</div>
+
 <!-- =================== PHRASES PAGE =================== -->
 <div class="page" id="page-phrases">
   <div class="page-header">
     <h1>💬 Phrases</h1>
-    <div class="subtitle">30 cụm từ thực tế trong công việc</div>
+    <div class="subtitle">60 cụm từ thực tế trong công việc</div>
   </div>
 
   <div class="phrases-search">
@@ -234,27 +331,27 @@
 <!-- =================== PROFILE PAGE =================== -->
 <div class="page" id="page-profile">
   <div class="profile-header">
-    <div class="profile-avatar">🎓</div>
+    <div class="profile-avatar" id="profileAvatar">🎓</div>
     <div class="profile-name">English Every Day</div>
-    <div class="profile-level" id="profileLevel">Level: B1 → B2</div>
+    <div class="profile-level" id="profileLevel">Level 1 · Beginner</div>
   </div>
 
   <div class="stats-grid">
     <div class="stat-big">
       <div class="stat-big-val" id="profileStreak">0</div>
-      <div class="stat-big-lbl">🔥 Streak (ngày)</div>
+      <div class="stat-big-lbl">🔥 Streak</div>
     </div>
     <div class="stat-big">
       <div class="stat-big-val" id="profileWords">0</div>
       <div class="stat-big-lbl">📚 Từ đã học</div>
     </div>
     <div class="stat-big">
-      <div class="stat-big-val" id="profileSaved">0</div>
-      <div class="stat-big-lbl">❤️ Từ đã lưu</div>
-    </div>
-    <div class="stat-big">
       <div class="stat-big-val" id="profileQuizBest">0%</div>
       <div class="stat-big-lbl">🎯 Quiz best</div>
+    </div>
+    <div class="stat-big">
+      <div class="stat-big-val" id="profileMins">0</div>
+      <div class="stat-big-lbl">⏱️ Phút học</div>
     </div>
   </div>
 
@@ -277,8 +374,17 @@
   </div>
 
   <div style="padding:16px;text-align:center;color:var(--text-3);font-size:12px;">
-    English Every Day v3.0 · Built for busy Vietnamese professionals<br>
+    English Every Day v4.0 · 12-week roadmap<br>
     <a href="https://github.com/6sdqss/english-every-day" target="_blank" style="color:var(--accent)">GitHub</a>
+  </div>
+</div>
+
+<!-- ============ ACHIEVEMENT TOAST ============ -->
+<div class="ach-toast" id="achToast">
+  <div class="ach-toast-icon" id="achToastIcon">🏆</div>
+  <div class="ach-toast-body">
+    <div class="ach-toast-title" id="achToastTitle">Achievement!</div>
+    <div class="ach-toast-desc" id="achToastDesc"></div>
   </div>
 </div>
 
@@ -288,17 +394,17 @@
     <span class="nav-icon">🏠</span>
     <span class="nav-label">Home</span>
   </button>
-  <button class="nav-btn" data-page="vocab" onclick="navigate('vocab')">
-    <span class="nav-icon">📚</span>
-    <span class="nav-label">Vocab</span>
+  <button class="nav-btn" data-page="roadmap" onclick="navigate('roadmap')">
+    <span class="nav-icon">🗺️</span>
+    <span class="nav-label">Roadmap</span>
   </button>
-  <button class="nav-btn" data-page="quiz" onclick="navigate('quiz')">
-    <span class="nav-icon">🎯</span>
-    <span class="nav-label">Quiz</span>
+  <button class="nav-btn" data-page="grammar" onclick="navigate('grammar')">
+    <span class="nav-icon">📖</span>
+    <span class="nav-label">Grammar</span>
   </button>
-  <button class="nav-btn" data-page="phrases" onclick="navigate('phrases')">
-    <span class="nav-icon">💬</span>
-    <span class="nav-label">Phrases</span>
+  <button class="nav-btn" data-page="rewards" onclick="navigate('rewards')">
+    <span class="nav-icon">🏆</span>
+    <span class="nav-label">Rewards</span>
   </button>
   <button class="nav-btn" data-page="profile" onclick="navigate('profile')">
     <span class="nav-icon">👤</span>

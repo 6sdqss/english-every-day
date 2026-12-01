@@ -1,5 +1,5 @@
-/* English Every Day — Service Worker v3.0 */
-const CACHE = 'eed-v3';
+/* English Every Day — Service Worker v4.0 */
+const CACHE = 'eed-v4';
 const ASSETS = [
   './',
   './index.html',
